@@ -72,7 +72,7 @@ explicit server configuration or need to set environment variables per server.
 git clone https://github.com/openplugins-io/htb-mcp.git
 cd htb-mcp
 npm ci
-npm run build
+npm run compile
 ```
 
 Or let npm build it directly from GitHub:

@@ -19,10 +19,10 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "compile": "tsc -p tsconfig.json",
     "dev": "tsx src/index.ts",
     "start": "node dist/src/index.js",
-    "test": "npm run build && node --test --test-concurrency=1 dist/test/*.test.js",
+    "test": "npm run compile && node --test --test-concurrency=1 dist/test/*.test.js",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "keywords": [
