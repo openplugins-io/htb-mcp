@@ -30,6 +30,35 @@ The server talks to the same API used by `app.hackthebox.com`:
 `https://labs.hackthebox.com/api/v4` and `/api/v5`. The old
 `app.hackthebox.com/api/v4` path now serves the web app rather than JSON.
 
+## Install from OpenPlugins
+
+The package is also an OpenCode server plugin. Installing it registers a local
+MCP server named `htb` that runs the bundled `dist/src/index.js` with `node`,
+unless you already configured an `htb` MCP server yourself.
+
+Install the marketplace plugin, open **Settings → Marketplace**, choose
+**HTB MCP**, and click **Install**:
+
+```sh
+opencode plugin add github:openplugins-io/opencode-marketplace
+```
+
+Or install the plugin directly:
+
+```sh
+opencode plugin add github:openplugins-io/htb-mcp
+```
+
+The plugin path needs:
+
+- OpenCode V2
+- Node.js 22+ on `PATH`
+- `HTB_TOKEN` (or `HTB_SESSION_COOKIE`) exported in the environment that starts
+  OpenCode; other `HTB_*` variables pass through to the MCP process
+
+The manual `mcp.servers` configuration below remains available if you prefer
+explicit server configuration or need to set environment variables per server.
+
 ## Requirements
 
 - Node.js 22+
