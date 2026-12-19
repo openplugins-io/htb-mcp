@@ -1,10 +1,13 @@
 {
   "name": "htb-mcp",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "MCP server for Hack The Box: machines, VPN, challenges, Sherlocks, and flags.",
   "type": "module",
   "bin": {
     "htb-mcp": "dist/src/index.js"
+  },
+  "exports": {
+    ".": "./dist/src/plugin.js"
   },
   "files": [
     "dist/src",
@@ -20,8 +23,7 @@
     "dev": "tsx src/index.ts",
     "start": "node dist/src/index.js",
     "test": "npm run build && node --test --test-concurrency=1 dist/test/*.test.js",
-    "typecheck": "tsc -p tsconfig.json --noEmit",
-    "prepare": "npm run build"
+    "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "keywords": [
     "hackthebox",
@@ -42,6 +44,7 @@
   "homepage": "https://github.com/openplugins-io/htb-mcp#readme",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
+    "@opencode/plugin": "2.6.4",
     "zod": "^4.6.7"
   },
   "devDependencies": {
