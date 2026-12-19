@@ -1,6 +1,6 @@
 # htb-mcp
 
-[![CI](https://github.com/Jerit3787/htb-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/Jerit3787/htb-mcp/actions/workflows/ci.yml)
+[![CI](https://github.com/openplugins-io/htb-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/openplugins-io/htb-mcp/actions/workflows/ci.yml)
 
 An MCP server for [Hack The Box](https://app.hackthebox.com) that lets an AI
 agent inspect machines, spawn and reset targets, resolve/download/connect the
@@ -40,7 +40,7 @@ The server talks to the same API used by `app.hackthebox.com`:
 ## Setup
 
 ```bash
-git clone https://github.com/Jerit3787/htb-mcp.git
+git clone https://github.com/openplugins-io/htb-mcp.git
 cd htb-mcp
 npm ci
 npm run build
@@ -49,7 +49,7 @@ npm run build
 Or let npm build it directly from GitHub:
 
 ```bash
-npx --yes github:Jerit3787/htb-mcp
+npx --yes github:openplugins-io/htb-mcp
 ```
 
 Create a token in HTB under **Settings → App Tokens**, then run:

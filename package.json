@@ -34,12 +34,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Jerit3787/htb-mcp.git"
+    "url": "git+https://github.com/openplugins-io/htb-mcp.git"
   },
   "bugs": {
-    "url": "https://github.com/Jerit3787/htb-mcp/issues"
+    "url": "https://github.com/openplugins-io/htb-mcp/issues"
   },
-  "homepage": "https://github.com/Jerit3787/htb-mcp#readme",
+  "homepage": "https://github.com/openplugins-io/htb-mcp#readme",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
     "zod": "^4.6.7"
