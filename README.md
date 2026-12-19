@@ -37,7 +37,18 @@ MCP server named `htb` that runs the bundled `dist/src/index.js` with `node`,
 unless you already configured an `htb` MCP server yourself.
 
 Install the marketplace plugin, open **Settings → Marketplace**, choose
-**HTB MCP**, and click **Install**:
+**HTB MCP**, and click **Install**. After installation the Marketplace prompts
+for configuration:
+
+- **HTB App Token** (required) — create one in Hack The Box under **Settings →
+  App Tokens**
+- **Session cookie** (optional) — a `Cookie` header from a signed-in
+  `app.hackthebox.com` request, for endpoints that reject token authentication
+
+Saved values are stored in OpenCode's plugin storage and passed only to the
+`htb` MCP process environment. Reopen the dialog later from **Settings →
+Marketplace → HTB MCP → Configure**. Uninstalling the plugin clears its saved
+settings first.
 
 ```sh
 opencode plugin add github:openplugins-io/opencode-marketplace
@@ -53,11 +64,16 @@ The plugin path needs:
 
 - OpenCode V2
 - Node.js 22+ on `PATH`
-- `HTB_TOKEN` (or `HTB_SESSION_COOKIE`) exported in the environment that starts
-  OpenCode; other `HTB_*` variables pass through to the MCP process
+- Credentials configured through the Marketplace flow, or `HTB_TOKEN` (or
+  `HTB_SESSION_COOKIE`) exported in the environment that starts OpenCode.
+  Environment credentials continue to work as a fallback; saved Marketplace
+  values take precedence for the `htb` server process. Other `HTB_*` variables
+  pass through from the environment.
 
 The manual `mcp.servers` configuration below remains available if you prefer
 explicit server configuration or need to set environment variables per server.
+An explicit `mcp.servers.htb` entry is left untouched by the plugin; edit it
+directly instead of using the Marketplace Configure dialog.
 
 ## Requirements
 
