@@ -26,7 +26,13 @@ export function registerTools(server, context) {
     server.registerTool("htb_status", {
         title: "HTB account and lab status",
         description: "Check authentication, account summary, active machine (IP/expiry), and current VPN assignments. Start here when something fails.",
-        annotations: { readOnlyHint: true, openWorldHint: true },
+        inputSchema: z.object({}),
+        annotations: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: true,
+        },
     }, async () => run(async () => {
         const status = await api.getStatus();
         return {
@@ -60,7 +66,12 @@ export function registerTools(server, context) {
                 .optional(),
             sort_type: z.enum(["asc", "desc"]).optional(),
         },
-        annotations: { readOnlyHint: true, openWorldHint: true },
+        annotations: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: true,
+        },
     }, async (args) => run(async () => {
         const result = await api.listMachines({
             state: args.state,
@@ -87,7 +98,12 @@ export function registerTools(server, context) {
             target: targetSchema,
             include_raw: z.boolean().default(false).describe("Include the raw HTB profile payload."),
         },
-        annotations: { readOnlyHint: true, openWorldHint: true },
+        annotations: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: true,
+        },
     }, async (args) => run(async () => {
         const machine = await api.resolveMachine(args.target);
         const details = await api.getMachineProfile(String(machine.id));
@@ -118,7 +134,12 @@ export function registerTools(server, context) {
                 .default(false)
                 .describe("Terminate a different active machine before spawning."),
         },
-        annotations: { readOnlyHint: false, destructiveHint: true, openWorldHint: true },
+        annotations: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: true,
+            openWorldHint: true,
+        },
     }, async (args) => run(async () => {
         const machine = await api.resolveMachine(args.target);
         const active = await api.getActiveMachine();
@@ -182,7 +203,12 @@ export function registerTools(server, context) {
         inputSchema: {
             target: targetSchema.optional().describe("Optional machine to check before terminating."),
         },
-        annotations: { readOnlyHint: false, destructiveHint: true, openWorldHint: true },
+        annotations: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: true,
+            openWorldHint: true,
+        },
     }, async (args) => run(async () => {
         const active = await api.getActiveMachine();
         if (!active) {
@@ -212,7 +238,12 @@ export function registerTools(server, context) {
         inputSchema: {
             target: targetSchema.optional().describe("Optional machine to check before resetting."),
         },
-        annotations: { readOnlyHint: false, destructiveHint: true, openWorldHint: true },
+        annotations: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: true,
+        },
     }, async (args) => run(async () => {
         const active = await api.getActiveMachine();
         if (!active) {
@@ -245,7 +276,12 @@ export function registerTools(server, context) {
         inputSchema: {
             target: targetSchema.optional().describe("Optional machine to check before extending."),
         },
-        annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true },
+        annotations: {
+            readOnlyHint: false,
+            destructiveHint: false,
+            idempotentHint: false,
+            openWorldHint: true,
+        },
     }, async (args) => run(async () => {
         const active = await api.getActiveMachine();
         if (!active) {
@@ -275,7 +311,12 @@ export function registerTools(server, context) {
         title: "List VPN servers",
         description: "List available VPN servers, client counts, full status, and the server currently assigned to each HTB product.",
         inputSchema: { product: productSchema },
-        annotations: { readOnlyHint: true, openWorldHint: true },
+        annotations: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: true,
+        },
     }, async (args) => run(async () => {
         const result = await api.getVpnServers(args.product);
         return {
@@ -309,7 +350,12 @@ export function registerTools(server, context) {
                 .default(false)
                 .describe("Allow switching while a machine is active."),
         },
-        annotations: { readOnlyHint: false, destructiveHint: true, openWorldHint: true },
+        annotations: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: true,
+            openWorldHint: true,
+        },
     }, async (args) => run(async () => {
         const active = await api.getActiveMachine();
         if (active && !args.force) {
@@ -359,7 +405,12 @@ export function registerTools(server, context) {
                 .default(false)
                 .describe("Start OpenVPN after downloading the profile."),
         },
-        annotations: { readOnlyHint: false, destructiveHint: true, openWorldHint: true },
+        annotations: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: true,
+        },
     }, async (args) => run(async () => {
         const saved = await resolveAndSaveVpnConfig(api, config, {
             serverId: args.server_id,
@@ -397,7 +448,12 @@ export function registerTools(server, context) {
                 .default(false)
                 .describe("Allow switching to server_id while a machine is active."),
         },
-        annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true },
+        annotations: {
+            readOnlyHint: false,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: true,
+        },
     }, async (args) => run(async () => {
         const saved = await resolveAndSaveVpnConfig(api, config, {
             serverId: args.server_id,
@@ -430,7 +486,12 @@ export function registerTools(server, context) {
             protocol: protocolSchema,
             force: z.boolean().default(false),
         },
-        annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true },
+        annotations: {
+            readOnlyHint: false,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: true,
+        },
     }, async (args) => run(async () => {
         let path = args.config_path;
         if (!path) {
@@ -453,7 +514,12 @@ export function registerTools(server, context) {
         inputSchema: {
             pid_file: z.string().min(1).optional().describe("Specific PID file to stop."),
         },
-        annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true },
+        annotations: {
+            readOnlyHint: false,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: true,
+        },
     }, async (args) => run(async () => {
         const stopped = await disconnectOpenVpn(config, args.pid_file);
         return {
@@ -467,7 +533,13 @@ export function registerTools(server, context) {
     server.registerTool("htb_vpn_status", {
         title: "VPN status",
         description: "Show HTB-side VPN connections plus local OpenVPN processes, profiles, and PID state.",
-        annotations: { readOnlyHint: true, openWorldHint: true },
+        inputSchema: z.object({}),
+        annotations: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: true,
+        },
     }, async () => run(async () => {
         const [htb, local] = await Promise.all([
             api.getConnectionStatus().catch((error) => ({
@@ -485,7 +557,12 @@ export function registerTools(server, context) {
             flag: z.string().min(1).describe("The flag value."),
             target: targetSchema.optional().describe("Machine name/ID or challenge name/ID. Required for challenges; defaults to the active machine."),
         },
-        annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true },
+        annotations: {
+            readOnlyHint: false,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: true,
+        },
     }, async (args) => run(async () => {
         if (args.kind === "machine") {
             const machine = args.target === undefined
@@ -537,7 +614,12 @@ export function registerTools(server, context) {
             page: z.number().int().min(1).default(1),
             per_page: z.number().int().min(5).max(100).default(25),
         },
-        annotations: { readOnlyHint: true, openWorldHint: true },
+        annotations: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: true,
+        },
     }, async (args) => run(async () => {
         const result = await api.listChallenges({
             state: args.state,
@@ -559,7 +641,13 @@ export function registerTools(server, context) {
     server.registerTool("htb_list_challenge_categories", {
         title: "List challenge categories",
         description: "List challenge categories and their numeric IDs for filtering with htb_list_challenges.",
-        annotations: { readOnlyHint: true, openWorldHint: true },
+        inputSchema: z.object({}),
+        annotations: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: true,
+        },
     }, async () => run(async () => ({
         categories: (await api.listChallengeCategories()).map(categoryView),
     })));
@@ -567,7 +655,12 @@ export function registerTools(server, context) {
         title: "Get challenge details",
         description: "Get challenge details by ID, slug, or name, including category, difficulty, description, download metadata, Docker status, and solve state.",
         inputSchema: { target: targetSchema },
-        annotations: { readOnlyHint: true, openWorldHint: true },
+        annotations: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: true,
+        },
     }, async (args) => run(async () => {
         const resolved = await api.resolveChallenge(args.target);
         const challenge = await api.getChallenge(String(resolved.id));
@@ -586,7 +679,12 @@ export function registerTools(server, context) {
                 .default(60)
                 .describe("How long to wait for the container IP and ports."),
         },
-        annotations: { readOnlyHint: false, destructiveHint: true, openWorldHint: true },
+        annotations: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: true,
+            openWorldHint: true,
+        },
     }, async (args) => run(async () => {
         const resolved = await api.resolveChallenge(args.target);
         const before = await api.getChallenge(String(resolved.id));
@@ -623,7 +721,12 @@ export function registerTools(server, context) {
         title: "Stop a challenge container",
         description: "Stop the Docker instance for a challenge. This ends the remote service immediately.",
         inputSchema: { target: targetSchema },
-        annotations: { readOnlyHint: false, destructiveHint: true, openWorldHint: true },
+        annotations: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: true,
+            openWorldHint: true,
+        },
     }, async (args) => run(async () => {
         const resolved = await api.resolveChallenge(args.target);
         const response = await api.stopChallengeContainer(resolved.id);
@@ -637,7 +740,12 @@ export function registerTools(server, context) {
         title: "Challenge container status",
         description: "Check whether a challenge container is running and return its IP, ports, expiry, and Docker status.",
         inputSchema: { target: targetSchema },
-        annotations: { readOnlyHint: true, openWorldHint: true },
+        annotations: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: true,
+        },
     }, async (args) => run(async () => {
         const resolved = await api.resolveChallenge(args.target);
         const challenge = await api.getChallenge(String(resolved.id));
@@ -661,7 +769,12 @@ export function registerTools(server, context) {
         title: "Download challenge files",
         description: "Download a challenge's attachment archive into HTB_DOWNLOAD_DIR/challenges/<id>/. Returns the saved path, size, SHA-256, and archive password when HTB provides one.",
         inputSchema: { target: targetSchema },
-        annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true },
+        annotations: {
+            readOnlyHint: false,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: true,
+        },
     }, async (args) => run(async () => {
         const resolved = await api.resolveChallenge(args.target);
         const challenge = await api.getChallenge(String(resolved.id));
@@ -704,7 +817,12 @@ export function registerTools(server, context) {
             page: z.number().int().min(1).default(1),
             per_page: z.number().int().min(5).max(100).default(25),
         },
-        annotations: { readOnlyHint: true, openWorldHint: true },
+        annotations: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: true,
+        },
     }, async (args) => run(async () => {
         const result = await api.listSherlocks({
             state: args.state,
@@ -725,7 +843,13 @@ export function registerTools(server, context) {
     server.registerTool("htb_list_sherlock_categories", {
         title: "List Sherlock categories",
         description: "List Sherlock categories and their numeric IDs for filtering with htb_list_sherlocks.",
-        annotations: { readOnlyHint: true, openWorldHint: true },
+        inputSchema: z.object({}),
+        annotations: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: true,
+        },
     }, async () => run(async () => ({
         categories: (await api.listSherlockCategories()).map(categoryView),
     })));
@@ -733,7 +857,12 @@ export function registerTools(server, context) {
         title: "Get Sherlock details",
         description: "Get a Sherlock by ID, slug, or name, including scenario, creators, evidence file metadata, play status, academy modules, and progress.",
         inputSchema: { target: targetSchema },
-        annotations: { readOnlyHint: true, openWorldHint: true },
+        annotations: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: true,
+        },
     }, async (args) => run(async () => {
         const sherlock = await api.getSherlock(args.target);
         return sherlockDetailsView(sherlock);
@@ -742,7 +871,12 @@ export function registerTools(server, context) {
         title: "List Sherlock tasks",
         description: "List a Sherlock's questions/tasks, including completion state, hints, masked answers, and prerequisites. Use htb_submit_sherlock_answer to answer a task.",
         inputSchema: { target: targetSchema },
-        annotations: { readOnlyHint: true, openWorldHint: true },
+        annotations: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: true,
+        },
     }, async (args) => run(async () => {
         const resolved = await api.resolveSherlock(args.target);
         const tasks = await api.getSherlockTasks(resolved.id);
@@ -755,7 +889,12 @@ export function registerTools(server, context) {
         title: "Get Sherlock progress",
         description: "Get solve progress for a Sherlock, including answered tasks, completion percentage, ownership, and rank.",
         inputSchema: { target: targetSchema },
-        annotations: { readOnlyHint: true, openWorldHint: true },
+        annotations: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: true,
+        },
     }, async (args) => run(async () => {
         const resolved = await api.resolveSherlock(args.target);
         const progress = await api.getSherlockProgress(resolved.id);
@@ -768,7 +907,12 @@ export function registerTools(server, context) {
         title: "Download Sherlock evidence",
         description: "Download a Sherlock's evidence archive into HTB_DOWNLOAD_DIR/sherlocks/<id>/. Returns the saved path, size, SHA-256, and archive password when HTB provides one.",
         inputSchema: { target: targetSchema },
-        annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true },
+        annotations: {
+            readOnlyHint: false,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: true,
+        },
     }, async (args) => run(async () => {
         const resolved = await api.resolveSherlock(args.target);
         const play = await api.getSherlockPlay(resolved.id);
@@ -790,7 +934,12 @@ export function registerTools(server, context) {
             task_id: z.number().int().positive().describe("Task ID from htb_sherlock_tasks."),
             flag: z.string().min(1).describe("The answer for this task."),
         },
-        annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true },
+        annotations: {
+            readOnlyHint: false,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: true,
+        },
     }, async (args) => run(async () => {
         const resolved = await api.resolveSherlock(args.target);
         const response = await api.submitSherlockTask(resolved.id, args.task_id, args.flag);
